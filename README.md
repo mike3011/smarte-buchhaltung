@@ -25,3 +25,11 @@ Größere Änderungen erst auf einem eigenen Branch vorbereiten und ansehen, dan
 Sendet per Webhook an Boost.space (wie Leadership Masters), erkennbar am Feld `source = smarte-buchhaltung`.
 Auf anderen Adressen als smarte-buchhaltung.online (Vorschau, lokal) wird nichts gesendet.
 
+
+## Ferryman Anonym (`ferryman/`)
+
+Einreichungsseite für Exportdaten neuer Ferryman-Kunden: pseudonymisiert im Browser,
+schickt nach Freigabe an Boost.space AgentOS. Nicht in Navigation und Sitemap,
+`noindex`. Gebaut wird sie im Repo `mike3011/rechnungsbruecke` mit
+`sh werkzeug/anonym/seite/bauen.sh <pfad>/ferryman` – dort nicht von Hand ändern,
+außer `ferryman/avv.txt` (Vertragstext zur Auftragsverarbeitung).

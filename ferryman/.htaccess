@@ -1,0 +1,13 @@
+# Ferryman Anonym – Einstellungen für den Webserver (Strato, Apache)
+AddType application/wasm .wasm
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/wasm application/javascript text/html text/plain text/css
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Referrer-Policy "no-referrer"
+  Header set X-Content-Type-Options "nosniff"
+  <FilesMatch "avv\.txt$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

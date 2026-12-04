@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://managershop.boost.space; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Ferryman Anonym – Exportdaten sicher einreichen</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+@font-face { font-family: "Archivo"; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
+  src: url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2-variations"), url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-display: swap; font-weight: 400; src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-display: swap; font-weight: 600; src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-display: swap; font-weight: 400; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --grund: #f3f2ee; --karte: #fff; --linie: #e4e1d9; --linie-stark: #cdc9be;
+  --text: #1a2330; --leise: #66707a; --marine: #02213b; --wasser: #3b7db0; --akzent: #1f5f8f; --akzent-hell: #e6eff6;
+  --ok: #1d7a42; --ok-hell: #e7f4eb; --warn: #8f5500; --warn-hell: #fcf2df; --fehler: #b42318; --fehler-hell: #fcebe9;
+  --neu: #fff4c9; --radius: 12px;
+  --f-titel: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-text: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", Consolas, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--grund); color: var(--text); font: 16px/1.55 var(--f-text); }
+a { color: var(--akzent); }
+h1, h2, h3 { font-family: var(--f-titel); font-stretch: 95%; }
+.leise { color: var(--leise); }
+.klein { font-size: 14px; }
+.zahl { text-align: right; font-variant-numeric: tabular-nums; }
+
+.kopf { background: var(--karte); border-bottom: 1px solid var(--linie); }
+.kopf-innen { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 14px; }
+.logo { height: 56px; width: auto; flex: none; }
+.marke { font-family: var(--f-titel); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; color: var(--marine); line-height: 1.1; }
+.marke-zusatz { font-weight: 300; color: var(--wasser); }
+.unterzeile { font-size: 15px; color: var(--leise); margin-top: 3px; }
+.kopf-rechts { margin-left: auto; font-size: 13px; color: var(--leise); text-align: right; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 24px 24px 64px; }
+.schritt { background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); padding: 22px 26px; margin-bottom: 18px; }
+.schritt-kopf { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.schritt-kopf h2 { margin: 0; font-size: 19px; font-weight: 650; }
+.nr { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: 14px; font-weight: 650; background: #ecebe6; color: var(--leise); }
+.nr.aktiv { background: var(--akzent); color: #fff; }
+.nr.fertig { background: var(--ok); color: #fff; }
+.schritt.ruhend { opacity: .55; pointer-events: none; }
+.schritt.ruhend .schritt-kopf { pointer-events: auto; }
+
+.drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0 4px; }
+.drei > div { border: 1px solid var(--linie); border-radius: 10px; padding: 14px 16px; }
+.drei b { display: block; color: var(--marine); margin-bottom: 4px; }
+
+button { font: inherit; }
+.knopf { background: var(--akzent); color: #fff; border: 1px solid var(--akzent); border-radius: 8px; padding: 10px 18px; font-weight: 600; cursor: pointer; }
+.knopf:hover { background: var(--marine); }
+.knopf:disabled { background: #b9c4cc; border-color: #b9c4cc; cursor: not-allowed; }
+.knopf.zweit { background: #fff; color: var(--akzent); border-color: var(--linie-stark); }
+.knopf.zweit:hover { border-color: var(--akzent); background: var(--akzent-hell); }
+.knopf.zweit:disabled { color: #9aa4ad; background: #fff; }
+input[type=text], select { font: inherit; padding: 9px 12px; border: 1px solid var(--linie-stark); border-radius: 8px; background: #fff; color: var(--text); min-width: 0; }
+select { padding: 6px 8px; font-size: 14px; }
+input[type=text]:focus, select:focus { outline: 2px solid var(--akzent-hell); border-color: var(--akzent); }
+.felder { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; }
+.felder label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--leise); }
+.haken { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; cursor: pointer; }
+.haken input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--akzent); flex: none; }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+.box { border-radius: 10px; padding: 12px 16px; margin: 12px 0; border: 1px solid transparent; }
+.box.info { background: var(--akzent-hell); border-color: #c9dbe9; }
+.box.ok { background: var(--ok-hell); border-color: #c4e3cf; }
+.box.warn { background: var(--warn-hell); border-color: #f0dcb4; }
+.box.fehler { background: var(--fehler-hell); border-color: #f3c9c4; }
+.box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
+.box ul { margin: 6px 0 0; padding-left: 20px; }
+
+.vertrag { max-height: 260px; overflow: auto; background: #fbfaf7; border: 1px solid var(--linie); border-radius: 8px;
+  padding: 14px 16px; white-space: pre-wrap; font-size: 14px; line-height: 1.5; margin: 10px 0; }
+
+.ablage { border: 2px dashed var(--linie-stark); border-radius: 12px; padding: 26px; text-align: center; transition: .15s; cursor: pointer; }
+.ablage.drueber { border-color: var(--akzent); background: var(--akzent-hell); }
+.ablage strong { font-size: 17px; }
+.eckdaten { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--leise); margin: 12px 0 4px; }
+.eckdaten b { color: var(--text); font-weight: 600; }
+
+.kacheln { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 10px; }
+.kachel { border: 1px solid var(--linie); border-radius: 10px; padding: 12px 16px; }
+.kachel .wert { font-size: 28px; font-weight: 650; line-height: 1.15; font-variant-numeric: tabular-nums; font-family: var(--f-titel); }
+.kachel .titel { font-size: 13px; color: var(--leise); }
+
+.tabelle-huelle { overflow: auto; max-height: 560px; border: 1px solid var(--linie); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { position: sticky; top: 0; background: #f7f6f2; text-align: left; font-weight: 600; font-size: 12.5px; color: var(--leise);
+  padding: 7px 10px; border-bottom: 1px solid var(--linie-stark); white-space: nowrap; z-index: 1; }
+td { padding: 6px 10px; border-bottom: 1px solid var(--linie); vertical-align: top; white-space: nowrap; max-width: 380px; overflow: hidden; text-overflow: ellipsis; }
+td.neu { background: var(--neu); }
+tr.kopfzeile td { font-weight: 600; background: #f7f6f2; }
+tr.nebenzeile td { color: var(--leise); font-style: italic; }
+td.nr-spalte { color: var(--leise); text-align: right; font-variant-numeric: tabular-nums; }
+.spalten td { white-space: normal; vertical-align: middle; }
+.spalten td.bsp { font-family: var(--f-mono); font-size: 12.5px; color: var(--leise); max-width: 300px; overflow-wrap: anywhere; }
+.legende { display: inline-block; width: 14px; height: 14px; background: var(--neu); border: 1px solid #ecd98a; border-radius: 3px; vertical-align: -2px; }
+
+details { border-top: 1px solid var(--linie); }
+details:last-of-type { border-bottom: 1px solid var(--linie); }
+summary { cursor: pointer; padding: 11px 2px; font-weight: 600; }
+pre.bericht { font: 12.5px/1.45 var(--f-mono); background: #fbfaf7; border: 1px solid var(--linie); border-radius: 8px; padding: 12px 14px; overflow: auto; max-height: 420px; margin: 0 0 14px; }
+
+.laden { color: var(--leise); font-size: 14px; }
+.fuss { text-align: center; font-size: 13px; color: var(--leise); margin-top: 26px; }
+.fuss a { color: var(--leise); }
+
+@media (max-width: 760px) {
+  .drei, .felder { grid-template-columns: 1fr; }
+  .kacheln { grid-template-columns: repeat(2, 1fr); }
+  main { padding: 16px 12px 48px; } .schritt { padding: 18px; }
+  .kopf-rechts, .unterzeile { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="kopf"><div class="kopf-innen">
+  <img class="logo" src="logo.png" alt="Ferryman">
+  <div>
+    <div class="marke">Ferryman <span class="marke-zusatz">Anonym</span></div>
+    <div class="unterzeile">Deine Rechnungsdaten bleiben bei dir. Wir bekommen nur erfundene Namen.</div>
+  </div>
+  <div class="kopf-rechts">ein Werkzeug von<br><b>Smarte Buchhaltung</b></div>
+</div></header>
+
+<main>
+  <noscript><div class="box fehler">Diese Seite braucht JavaScript. Die Daten werden damit in deinem Browser bearbeitet und nicht an einen Server geschickt.</div></noscript>
+
+  <section class="schritt" id="s1">
+    <div class="schritt-kopf"><span class="nr aktiv">1</span><h2>Kurz erklärt</h2></div>
+    <p>Damit wir eine Schnittstelle für deine Software bauen können, brauchen wir einen echten Export – aber keine echten Namen. Diese Seite ersetzt sie, bevor irgendetwas deinen Rechner verlässt.</p>
+    <div class="drei">
+      <div><b>Bleibt bei dir</b>Die Datei wird nur hier in deinem Browser gelesen. Bis du auf „Freigeben und senden“ klickst, geht nichts übers Internet.</div>
+      <div><b>Wird ersetzt</b>Namen von Gästen und Firmen, Kundennummern, Anschrift, E-Mail, Telefon, IBAN – durch erfundene Werte (z.&nbsp;B. „Testweg 12, 34123 Kassel“).</div>
+      <div><b>Bleibt, wie es ist</b>Rechnungsnummer, Datum, Beträge, Steuer, Zahlungsweise und der Aufbau der Datei. Genau das brauchen wir für die Schnittstelle.</div>
+    </div>
+    <div class="box info"><b>Tipp:</b> Je kniffliger der Zeitraum, desto besser – Stornos, Teilzahlungen, Firmen und Privatgäste, Gutscheine, verschiedene Zahlungsarten. So testen wir die Ausnahmen und nicht nur die Regel.</div>
+    <div id="link-hinweis"></div>
+  </section>
+
+  <section class="schritt" id="s2">
+    <div class="schritt-kopf"><span class="nr aktiv">2</span><h2>Auftragsverarbeitung</h2></div>
+    <p>Auch erfundene Namen gelten rechtlich noch als personenbezogene Daten, solange jemand sie zurückführen könnte – hier nur du. Deshalb gilt für alles, was du uns über diese Seite schickst, die folgende Vereinbarung zur Auftragsverarbeitung. Mit deinem Haken stimmst du ihr zu; sie gilt ab der ersten Übertragung.</p>
+    <div id="avv-platzhalter"></div>
+    <div class="vertrag" id="avv-text" tabindex="0">Wird geladen …</div>
+    <div class="felder">
+      <label>Dein Name<input type="text" id="name" autocomplete="name" maxlength="80"></label>
+      <label>Firma<input type="text" id="firma" autocomplete="organization" maxlength="100"></label>
+    </div>
+    <label class="haken"><input type="checkbox" id="avv-ok"><span>Ich habe die Vereinbarung zur Auftragsverarbeitung gelesen und stimme ihr für die genannte Firma zu.</span></label>
+    <div id="avv-frueher" class="leise klein"></div>
+  </section>
+
+  <section class="schritt ruhend" id="s3">
+    <div class="schritt-kopf"><span class="nr">3</span><h2>Export wählen</h2></div>
+    <div class="felder">
+      <label>Aus welcher Software kommt der Export?<input type="text" id="software" placeholder="z. B. Zimmersoftware" maxlength="80"></label>
+      <div></div>
+    </div>
+    <div class="ablage" id="ablage" tabindex="0" role="button" aria-label="Datei auswählen">
+      <strong>Exportdatei hierher ziehen</strong><br><span class="leise">oder klicken zum Auswählen · CSV oder TXT, wie deine Software sie ausgibt</span>
+      <input type="file" id="datei" accept=".csv,.txt,text/csv,text/plain" hidden>
+    </div>
+    <div id="laden" class="laden">Werkzeug wird geladen …</div>
+    <div id="datei-fehler"></div>
+    <div id="spalten-bereich" hidden>
+      <div class="eckdaten" id="eckdaten"></div>
+      <p class="klein">Für jede Spalte schlägt die Seite vor, was mit ihr passiert. Stimmt etwas nicht, stell es um. Die Beispiele aus deiner Datei siehst nur du.</p>
+      <div class="tabelle-huelle" style="max-height:none"><table class="spalten"><thead><tr><th>Spalte</th><th>Beispiel aus deiner Datei</th><th>Was passiert</th></tr></thead><tbody id="spalten"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="schritt ruhend" id="s4">
+    <div class="schritt-kopf"><span class="nr">4</span><h2>Prüfen</h2></div>
+    <p>So sieht die Datei aus, die wir bekommen würden. <span class="legende"></span> markiert ersetzte Felder. Schau sie dir bitte vollständig an – steht irgendwo noch ein echter Name, stell die Spalte in Schritt 3 um.</p>
+    <div class="kacheln" id="kacheln"></div>
+    <div id="warnungen"></div>
+    <div class="tabelle-huelle"><table><thead id="vorschau-kopf"></thead><tbody id="vorschau"></tbody></table></div>
+    <p class="leise klein" id="vorschau-hinweis"></p>
+    <details><summary>Formatbericht (geht mit)</summary><pre class="bericht" id="bericht"></pre></details>
+    <details><summary>Adapterentwurf für Ferryman Invoice (geht mit)</summary><pre class="bericht" id="entwurf"></pre></details>
+  </section>
+
+  <section class="schritt ruhend" id="s5">
+    <div class="schritt-kopf"><span class="nr">5</span><h2>Freigeben</h2></div>
+    <label class="haken"><input type="checkbox" id="gesehen"><span>Ich habe die Liste vollständig angesehen. Sie enthält keine echten Namen, Anschriften oder Kontaktdaten mehr. Ich gebe sie zur Übertragung an Smarte Buchhaltung frei.</span></label>
+    <div class="knopfreihe">
+      <button class="knopf" id="senden" disabled>Freigeben und senden</button>
+      <button class="knopf zweit" id="zip" disabled>Nur als ZIP herunterladen</button>
+    </div>
+    <div id="senden-hinweis" class="leise klein" style="margin-top:8px"></div>
+    <div id="ergebnis"></div>
+  </section>
+
+  <p class="fuss">Ferryman Anonym <span id="version">–</span> · Smarte Buchhaltung, Kassel · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p>
+</main>
+
+<script src="wasm_exec.js"></script>
+<script src="ferryman.js"></script>
+</body>
+</html>

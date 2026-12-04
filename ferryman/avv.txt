@@ -1,0 +1,20 @@
+PLATZHALTER – Vereinbarung zur Auftragsverarbeitung
+
+Hier steht der vollständige Text eurer Vereinbarung zur Auftragsverarbeitung
+(nach Art. 28 DSGVO) zwischen dem Kunden (Verantwortlicher) und Smarte
+Buchhaltung (Auftragsverarbeiter).
+
+Solange das Wort PLATZHALTER in dieser Datei steht, lässt die Seite nur
+Testläufe senden (Link mit „&test“). Zum Freischalten diese Datei durch den
+geprüften Vertragstext ersetzen – als reiner Text, UTF-8.
+
+Hinweise zum Inhalt (bitte mit eurem Datenschutzberater abstimmen):
+- Gegenstand: Übermittlung pseudonymisierter Rechnungsexporte zum Bau und Test
+  einer Schnittstelle (Adapter) für Lexware Office.
+- Art der Daten: pseudonymisierte Rechnungsdaten; Echtnamen, Anschriften und
+  Kontaktdaten werden vor der Übertragung im Browser des Kunden ersetzt.
+- Ort der Verarbeitung / Unterauftragsverarbeiter: Boost.space AgentOS
+  (Speicherung der eingereichten Dateien, EU), ggf. weitere eingesetzte
+  Werkzeuge – auch KI-Werkzeuge, falls pseudonymisierte Daten damit
+  ausgewertet werden sollen.
+- Löschung: wann die eingereichten Dateien gelöscht werden.
