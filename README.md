@@ -33,3 +33,9 @@ schickt nach Freigabe an Boost.space AgentOS. Nicht in Navigation und Sitemap,
 `noindex`. Gebaut wird sie im Repo `mike3011/rechnungsbruecke` mit
 `sh werkzeug/anonym/seite/bauen.sh <pfad>/ferryman` – dort nicht von Hand ändern,
 außer `ferryman/avv.txt` (Vertragstext zur Auftragsverarbeitung).
+
+## Ferryman-Prüfbetrieb, Stand 6. Dezember 2026
+
+AVV 0.4 liegt unter `ferryman/avv.txt` und versioniert unter `ferryman/avv/2026-12-06-0.4.txt`.
+Die lokale Verarbeitung und der ZIP-Download sind nutzbar. Online-Einreichungen sind bis zur Dienstleisterklärung und zur geprüften Empfänger-/Vertragsarchivierung im Frontend und in AgentOS (Action 24) geschlossen. Ein URL-Testflag schaltet sie nicht frei.
+Änderungen an HTML/JavaScript stammen weiterhin aus `werkzeug/anonym/seite` im Quellprojekt. `zip_lokal.js` ergänzt die lokale ZIP-Kopie um den vollständigen Vertrag und ein eindeutig als lokal bezeichnetes Protokoll.

@@ -1,0 +1,319 @@
+VEREINBARUNG ZUR AUFTRAGSVERARBEITUNG
+Ferryman: Prüfung, Entwicklung und Test einer Rechnungsexport-Anbindung
+Fassung 0.4 vom 6. Dezember 2026
+
+1. Parteien und Zuordnung zum Auftrag
+
+Auftragnehmer ist die Nadine Rau u. Mike Trepte GbR, Bettenhäuser Str. 1,
+34123 Kassel, vertreten durch ihre Gesellschafter Nadine Rau und Mike Trepte
+gemäß der geltenden Vertretungsregelung. Kontakt für diese Vereinbarung,
+Weisungen und Datenschutzfragen: nadine.rau@smarte-buchhaltung.online,
+Telefon 0561 / 43027276. Datenschutzanfragen werden intern Mike Trepte zugeordnet.
+
+Auftraggeber ist der im persönlichen Einreichungsvorgang eindeutig bezeichnete
+Unternehmer oder die dort bezeichnete Organisation. Bei einem Einzelunternehmen
+sind der bürgerliche Name und gegebenenfalls die Geschäftsbezeichnung maßgeblich;
+bei einer Organisation die vollständige Bezeichnung einschließlich Rechtsform.
+Die handelnde Person und ihre Berechtigung werden dem Vorgang zugeordnet.
+
+Soweit der Auftragnehmer personenbezogene Exportdaten für die Zwecke des
+Auftraggebers prüft und bearbeitet, handelt er als Auftragsverarbeiter. Der
+Auftraggeber bleibt für die Rechtmäßigkeit seiner Datenverarbeitung und die
+Beauftragung verantwortlich. Handelt er selbst als Auftragsverarbeiter für
+einen Dritten, muss er die erforderliche Befugnis zur Unterbeauftragung besitzen.
+Diese Konstellation ist vor einer Einreichung gesondert offenzulegen und zu klären.
+
+2. Gegenstand, Zweck und Grenzen
+
+Diese Vereinbarung betrifft die vom Auftraggeber freigegebene Einreichung zur
+Machbarkeitsprüfung sowie, bei gesonderter Beauftragung, die Entwicklung und den
+Test eines Adapters für Ferryman Invoice. Der Adapter bereitet strukturierte
+Rechnungsexporte einer Fremdsoftware für den gemeinsamen Ferryman-Kern auf.
+Der Kern kann die extern erstellten Ausgangsrechnungen als Einnahmenbelege nach
+Lexware Office übertragen. Die Rechnungsschreibung verbleibt im Quellsystem.
+
+Verarbeitungsvorgänge sind das Entgegennehmen, Speichern, Strukturieren,
+Untersuchen und Verwenden der freigegebenen Beispieldaten für die genannten
+Prüf- und Entwicklungsarbeiten, das Bereitstellen von Arbeitsergebnissen sowie
+Rückgabe und Löschung. Dazu können Dateiaufbau, Spalten, Zahlen- und Datumsformate,
+Steueraufteilung und Zahlungsstatus untersucht werden.
+
+Die Verarbeitung darf menschlich und mit dem in Anlage 2 beschriebenen
+Claude-Dienst erfolgen. Eine Nutzung der Einreichungen für eigene Werbung,
+Veröffentlichungen, Datenhandel oder das Training allgemeiner KI-Modelle ist
+nicht beauftragt. Kundenspezifische Daten dürfen nicht als Testdaten anderer
+Kunden weiterverwendet werden. Rein technische, von Kundendaten bereinigte
+Adapterregeln können Bestandteil des zu entwickelnden Produkts werden.
+
+Die laufende lokale Nutzung des fertigen Kerns und Adapters durch den Kunden
+ist nicht Gegenstand dieser Entwicklungseinreichung. Dieser Betrieb erfolgt
+ohne KI-Verarbeitung der Rechnungsexporte. Ein späterer Supportzugriff oder
+die erneute Einreichung von Kundendaten bedürfen einer passenden Beauftragung.
+Diese Vereinbarung selbst ist keine Bestellung der entgeltlichen Anbindung.
+Leistungsumfang, Preis und Lieferung werden gesondert vereinbart.
+
+3. Datenminimierung und Datenkategorien
+
+Vorrangig sind vollständig erfundene Testdaten oder geeignete Demoexporte
+zu verwenden, soweit sie das Exportformat und die benötigten Fälle abbilden.
+Ein künstlich erzeugter Name in einer sonst echten Rechnung macht noch keinen
+vollständig synthetischen Datensatz.
+
+Wird ein echter Export benötigt, wird die Originaldatei zunächst lokal im
+Browser des Auftraggebers verarbeitet. Die Oberfläche schlägt Ersetzungen vor;
+der Auftraggeber kann die Behandlung der Spalten anpassen und kontrolliert
+das vollständige Ergebnis vor der Übermittlung. Die automatische Erkennung
+garantiert keine vollständige Entfernung identifizierender Angaben.
+
+Verarbeitet werden können:
+- Rechnungsnummer, Datum, Beträge, Steuerinformationen, Zahlungsart und -status;
+- pseudonymisierte Kundenkennungen, Personen- und Firmennamen, Anschriften und
+  Kontaktdaten, soweit diese Spalten im freigegebenen Export enthalten sind;
+- Dateistruktur, Dateiname, sonstige freigegebene Exportfelder und daraus
+  erzeugte Formatberichte oder Adapterentwürfe;
+- zur Zuordnung und Dokumentation: Name der handelnden Person, Unternehmens-
+  bezeichnung, Softwareangabe, Vorgangskennung, Freigaben, Vertragsfassung,
+  Zeitpunkte und Prüfsummen.
+
+Betroffen sind insbesondere Kunden des Auftraggebers, deren Ansprechpartner
+und Beschäftigte sowie die einreichende Person. Die Verarbeitung besonderer
+Datenkategorien, etwa Gesundheitsdaten, oder von Daten über Straftaten ist
+nicht Bestandteil dieses Standardverfahrens. Solche Inhalte sind vorab zu
+entfernen oder durch geeignete Testwerte zu ersetzen. Andernfalls ist vor
+einer Einreichung eine gesonderte Abstimmung erforderlich.
+
+Rechnungsnummern, Datum und Beträge bleiben für die Analyse grundsätzlich
+erhalten. Dateinamen und Freitexte können weiterhin identifizierende Angaben
+enthalten. Daher wird keine Anonymität zugesichert. Der lokale Schlüssel dient
+stabilen Ersatzwerten; er ist kein Schlüssel zur Entschlüsselung der Ersatznamen.
+
+4. Weisungen und Verantwortung
+
+Die anfängliche dokumentierte Weisung ergibt sich aus dem zugeordneten Vorgang,
+dieser Vereinbarung und der gesonderten Freigabe der geprüften Einreichung.
+Weitere Weisungen erfolgen in Textform an die genannte Kontaktadresse und
+werden mit dem Vorgang dokumentiert. Mündliche Weisungen sind in Textform zu
+bestätigen. Der Auftragnehmer verarbeitet die Daten ausschließlich auf diese
+Weisungen, auch bei Übermittlungen in Drittländer.
+
+Verpflichtet Unionsrecht oder das Recht eines Mitgliedstaats den Auftragnehmer
+zu einer anderen Verarbeitung, informiert er den Auftraggeber zuvor, soweit
+das betreffende Recht dies nicht aus wichtigen öffentlichen Interessen verbietet.
+Hält er eine Weisung für datenschutzwidrig, informiert er den Auftraggeber
+unverzüglich und setzt die betroffene Verarbeitung bis zur Klärung aus,
+soweit dies zum Schutz der Daten erforderlich ist.
+
+Die lokale Prüfpflicht des Auftraggebers entbindet den Auftragnehmer nicht
+von seinen eigenen Pflichten. Erkennt er unerwartete identifizierende oder
+besonders schutzbedürftige Inhalte, beschränkt er deren Nutzung und klärt
+das weitere Vorgehen mit dem Auftraggeber.
+
+5. Vertraulichkeit und Sicherheit
+
+Der Auftragnehmer verpflichtet zugriffsberechtigte Personen zur Vertraulichkeit
+oder stellt eine entsprechende gesetzliche Verschwiegenheitspflicht sicher.
+Zugriffe erhalten nur für den Auftrag erforderliche Personen und technische
+Dienste. KI-Agenten sind technische Werkzeuge; sie ersetzen keine Verpflichtung
+der verantwortlichen Personen oder Dienstleister.
+
+Der Auftragnehmer trifft dem Risiko angemessene Maßnahmen nach Art. 32 DSGVO.
+Anlage 1 ist Bestandteil dieser Vereinbarung. Die Maßnahmen sind vor Beginn
+der Verarbeitung einzurichten und regelmäßig auf Wirksamkeit zu prüfen.
+Weiterentwicklungen dürfen das vereinbarte Schutzniveau nicht herabsetzen.
+Eine absolute Sicherheit oder vollständige Fehlerfreiheit wird nicht zugesagt.
+
+6. Unterstützung, Betroffenenanfragen und Vorfälle
+
+Der Auftragnehmer unterstützt den Auftraggeber unter Berücksichtigung der
+Verarbeitung und der verfügbaren Informationen bei Betroffenenanfragen sowie
+bei seinen Pflichten nach Art. 32 bis 36 DSGVO. Das umfasst insbesondere das
+Auffinden, Berichtigen, Einschränken, Herausgeben oder Löschen zuordenbarer
+Daten und erforderliche Informationen zu Sicherheitsmaßnahmen, Vorfällen,
+Datenschutz-Folgenabschätzungen und gegebenenfalls vorheriger Konsultation.
+Eine Folgenabschätzung wird nicht pauschal für jeden Auftrag vorausgesetzt.
+
+Direkt beim Auftragnehmer eingehende Betroffenenanfragen zu Auftragsdaten
+leitet er unverzüglich an den Auftraggeber weiter. Er beantwortet sie nicht
+eigenständig in dessen Namen, sofern keine Weisung oder gesetzliche Pflicht
+hierzu besteht. Die Vertragspartner können die Bearbeitung ihrer eigenen
+Kontakt- und Vertragsdaten getrennt hiervon verlangen.
+
+Wird dem Auftragnehmer eine Verletzung des Schutzes personenbezogener Daten
+im Auftrag bekannt, informiert er den Auftraggeber unverzüglich gemäß Art. 33
+Abs. 2 DSGVO. Die Mitteilung enthält die verfügbaren Angaben zu Art, Umfang,
+betroffenen Daten und Personen, möglichen Folgen, Abhilfemaßnahmen und einer
+Kontaktstelle. Fehlende Angaben werden ohne unangemessene Verzögerung ergänzt.
+Er dokumentiert den Vorfall, sichert erforderliche Nachweise und unterstützt
+bei Abhilfe und den gegebenenfalls erforderlichen Benachrichtigungen.
+Die Entscheidung über eine Behördenmeldung als Verantwortlicher trifft
+der Auftraggeber nach Art. 33 Abs. 1 DSGVO gegenüber der zuständigen Behörde.
+
+7. Weitere Auftragsverarbeiter und internationale Verarbeitung
+
+Der Auftraggeber genehmigt die für diesen Vorgang in Anlage 2 bezeichneten
+Dienstleister für ihre dort beschriebenen Aufgaben. Der Auftragnehmer legt
+ihnen in einem Vertrag die erforderlichen Datenschutzpflichten auf und bleibt
+dem Auftraggeber für die Erfüllung der Pflichten seiner Unterauftragsverarbeiter
+verantwortlich. Einschlägige weitere Dienstleister der benannten Anbieter
+sind anhand deren Unterauftragslisten der tatsächlich verwendeten Funktionen
+zu erfassen und dem Auftraggeber vor Verarbeitung zugänglich zu machen.
+
+Beabsichtigte Änderungen oder Ersetzungen werden dem Auftraggeber so rechtzeitig
+in Textform mitgeteilt, dass er vor Beginn der neuen Verarbeitung widersprechen
+kann; regelmäßig beträgt die Vorlaufzeit 30 Tage. Bei begründetem Widerspruch
+klären die Parteien eine geeignete Alternative. Bis zur Klärung werden die
+betroffenen Daten nicht dem neuen Anbieter zugänglich gemacht. Ist keine
+zulässige Lösung möglich, kann der betroffene Verarbeitungsteil beendet werden.
+
+Verarbeitung außerhalb des EWR oder Zugriffsmöglichkeiten aus einem Drittland
+sind nur im Rahmen dokumentierter Weisungen und unter Einhaltung von Kapitel V
+DSGVO zulässig. Der Auftragnehmer dokumentiert den anwendbaren Mechanismus,
+etwa einen einschlägigen Angemessenheitsbeschluss oder Standardvertragsklauseln
+mit erforderlicher Transferprüfung und zusätzlichen Maßnahmen. Eine gesonderte
+Einwilligung des Rechnungskunden wird hierdurch nicht pauschal ersetzt.
+
+8. Dauer, Rückgabe und Löschung
+
+Die Auftragsverarbeitung beginnt nach dokumentiertem Vertragsschluss und
+Annahme der freigegebenen Einreichung. Sie dauert bis zum Ende der vereinbarten
+Prüfung beziehungsweise Adapterarbeit und der anschließenden Rückgabe/Löschung.
+Sie kann mehrere Einreichungen zum selben Auftrag umfassen; Änderungen von
+Zweck oder Umfang bedürfen einer entsprechenden Vereinbarung.
+
+Nach einer Absage oder dem dokumentierten Abschluss der Adapterarbeit werden
+die eingereichten Exportdateien und personenbezogenen Arbeitskopien einschließlich
+entsprechender KI-Unterhaltungen, Berichte und Entwurfsdaten spätestens nach
+30 Tagen aus den aktiven Arbeitsbeständen gelöscht. Eine erforderliche
+Löschung bei Dienstleistern wird rechtzeitig veranlasst und nachverfolgt.
+Eine längere Nutzung für Support oder weitere Entwicklung bedarf einer
+gesondert dokumentierten Weisung mit Zweck und Dauer.
+
+Der Auftraggeber kann vor Abschluss nach seiner Wahl Rückgabe oder Löschung
+der Auftragsdaten verlangen. Nach einer Rückgabe sind verbleibende Kopien
+zu löschen, soweit keine gesetzliche Aufbewahrungspflicht entgegensteht.
+Eine solche Pflicht und die Beschränkung auf deren Zweck werden mitgeteilt.
+
+Nicht sofort einzeln löschbare Sicherungskopien werden von der laufenden
+Verarbeitung ausgeschlossen und entsprechend dem vor Verarbeitung dokumentierten
+Löschzyklus des jeweiligen Dienstes überschrieben oder gelöscht. Ein Wieder-
+herstellen macht bereits gelöschte Auftragsdaten nicht erneut zur Nutzung frei;
+die Löschung ist in diesem Fall erneut anzuwenden. Der Auftragnehmer legt dem
+Auftraggeber die betreffenden Backupfristen vor Beginn der Verarbeitung offen.
+Die Frist für aktive Arbeitsdateien ist keine Zusage sofortiger Vernichtung
+jedes Sicherungsmediums. Löschungen werden auf Wunsch bestätigt.
+
+Vertrags- und Freigabenachweise werden auf das Erforderliche beschränkt und
+getrennt von den Exportdateien behandelt. Soweit der Auftragnehmer diese für
+eigene Vertragsdokumentation oder Rechtsverteidigung aufbewahrt, handelt er
+hierfür in eigener Verantwortung nach den gesonderten Datenschutzhinweisen.
+Dies berechtigt nicht zur Aufbewahrung der vollständigen Rechnungsexporte.
+
+9. Nachweise und Kontrollen
+
+Der Auftragnehmer stellt alle erforderlichen Informationen zum Nachweis der
+Einhaltung dieser Vereinbarung bereit und ermöglicht Überprüfungen einschließlich
+Inspektionen durch den Auftraggeber oder dessen beauftragten Prüfer. Zunächst
+können geeignete Dokumente und Dienstleisternachweise genutzt werden. Das
+beschränkt keine erforderliche Vor-Ort-Kontrolle oder behördliche Befugnis.
+Übliche Kontrollen werden mit angemessenem Vorlauf abgestimmt; bei Vorfällen
+oder dringendem Anlass ist eine kurzfristige Prüfung zu ermöglichen.
+Vertrauliche Informationen anderer Kunden sind dabei zu schützen.
+
+10. Elektronischer Abschluss und Verhältnis zum Leistungsauftrag
+
+Die Vereinbarung kann nach Art. 28 Abs. 9 DSGVO elektronisch geschlossen werden.
+Der Auftragnehmer stellt dem im persönlichen Freigabevorgang bezeichneten
+Auftraggeber die versionierte Fassung als Vertragsangebot zur Verfügung.
+Die berechtigte Person nimmt dieses Angebot über die gesondert bezeichnete
+AVV-Bestätigung und das Absenden an. Vertragsschluss und Freigabe werden erst
+mit ihrem Eingang beim Auftragnehmer dokumentiert; ohne ausreichenden
+Vertragsnachweis werden keine Auftragsdaten für die Adapterarbeit verwendet.
+
+Protokolliert werden Vorgang, Auftraggeber, handelnde Person, abgegebene
+Erklärungen, Vertragsversion und Eingangszeitpunkt. Der akzeptierte Volltext
+einschließlich Anlagen wird unverändert zur Version archiviert. Eine Prüfsumme
+unterstützt die Zuordnung, ersetzt aber nicht den archivierten Text. Der
+Auftraggeber erhält die Möglichkeit, Vertrag und Nachweis aufzubewahren.
+
+Änderungen werden in Textform vereinbart und versioniert; neue Fassungen
+ersetzen frühere nicht rückwirkend. Gesetzliche Rechte und Haftung bleiben
+unberührt. Es werden hier keine besondere Haftungsbegrenzung und kein
+pauschaler ausschließlicher Gerichtsstand vereinbart.
+
+ANLAGE 1 – SCHUTZMASSNAHMEN FÜR DIESEN VORGANG
+
+Die folgenden Pflichten bilden den vertraglichen Sollzustand; ihre tatsächliche
+Einrichtung ist vor Freischaltung anhand des Freigabeprotokolls zu bestätigen.
+
+1. Minimierung: geeignete synthetische Testdaten zuerst; nur erforderliche
+   Exportzeiträume und Felder; keine Gesundheits- oder anderen ausgeschlossenen
+   Inhalte; Prüfung auch von Dateinamen, Freitexten und erzeugten Berichten.
+2. Lokale Vorverarbeitung: Originaldatei im Kundenbrowser; keine Übertragung
+   der Originaldatei durch die lokale Auswahl; manuell korrigierbare Spalten-
+   behandlung und Prüfung des vollständigen Ergebnisses vor dem Versand.
+3. Übertragung: HTTPS; persönlicher zufälliger Einreichungsschlüssel;
+   empfangsseitige Prüfung des Schlüssels, Kundenstatus, Vertragsversion und
+   erklärten Freigaben vor Annahme der Einreichung. Kein öffentlich setzbarer
+   Testparameter darf die produktive Vertragsprüfung ausschalten.
+4. Nachweise: versionierter vollständiger Vertrag, getrennte Datenfreigabe,
+   Zuordnung zur Einreichung und vertrauenswürdiger Empfangszeitpunkt. Eine
+   Erfolgsmeldung wird erst nach bestätigter Annahme angezeigt oder übermittelt.
+5. Zugriffe: persönliche Konten, angemessene Authentisierung, beschränkte Rollen,
+   aktuelle Berechtigungsprüfung, zeitnahe Entziehung entfallener Zugriffe;
+   keine unnötigen Zugriffsrechte für weitere Agenten oder Verbindungen.
+6. Arbeitsgeräte und Dienste: Zugriffsschutz, aktuelle Software, geschützte
+   Datenträger, abgesicherte Dienstkonten; Dienstleisternachweise zu Verschlüsselung,
+   Logging und Datensicherung der tatsächlich verwendeten Umgebung dokumentieren.
+7. KI: nur vereinbarter kommerzieller Claude-Zugang und erforderlicher Kontext;
+   keine Freigabe für allgemeines Modelltraining oder Feedback mit Kundendaten;
+   keine Weitergabe an zusätzliche Werkzeuge oder Dienste ohne Prüfung.
+8. Verfügbarkeit und Wiederherstellung: geeignete Sicherung der notwendigen
+   Vorgangsdokumentation, dokumentierter Wiederanlauf und regelmäßig geprüfte
+   Wiederherstellung; gelöschte Auftragsdaten bleiben von Wiederverwendung gesperrt.
+9. Löschung: Fälligkeit je Vorgang, verantwortliche Person, Umsetzung einschließlich
+   Anhängen, lokalen Kopien und KI-Kontexten sowie Dienstleisterlöschung nachhalten;
+   Backupzyklen gesondert dokumentieren. Eine manuelle Durchführung ist möglich.
+10. Wirksamkeitskontrolle: vollständiger Test mit erfundenen Daten, Prüfung von
+    Ablehnungen und Fehlermeldungen, regelmäßige Kontrolle sowie erneute Prüfung
+    nach wesentlichen Änderungen. Auffälligkeiten und Vorfälle dokumentieren.
+
+ANLAGE 2 – DIENSTLEISTER UND VERARBEITUNGSKETTE
+
+A. Boost.space s.r.o., Korunní 1263/53, 120 00 Prague 2, Tschechische Republik,
+   Unternehmens-ID 05399521. Aufgabe: Einreichungsempfang, Vorgangsverwaltung und
+   Speicherung der Dateien in AgentOS. Das öffentliche DPA beschreibt Speicherung
+   der Datenbank-, Datei- und Backupbestände im EWR; für ausgewählte zusätzliche
+   Dienste können auch Verarbeitungen außerhalb des EWR stattfinden. Die für
+   die eingesetzte Umgebung tatsächlich relevanten weiteren Anbieter und
+   Backupzyklen sind vor Freigabe anhand der Unterauftragsliste zu dokumentieren.
+   Vertragsgrundlage: die für das Unternehmenskonto geltende DPA-Fassung.
+   Öffentliche Informationen: https://boost.space/policies/data-processing-agreement
+   Unterauftragsliste: https://trust.boost.space/subprocessors
+
+B. Anthropic Ireland, Limited, soweit entsprechend den Commercial Terms für
+   das deutsche Unternehmenskonto zuständig. Aufgabe: Claude-Verarbeitung der
+   erforderlichen pseudonymisierten Beispieldaten zur Adapterentwicklung und
+   zum Test. Der konkret genutzte Direktzugang und die zugehörige Vertragskette
+   sind dem Vorgang zuzuordnen. Eine rein europäische Verarbeitung wird nicht
+   zugesichert; mögliche Drittlandverarbeitung richtet sich nach Abschnitt 7
+   und der für diesen Zugang geltenden DPA-/Unterauftragsdokumentation.
+   Kein Auftrag zum Training allgemeiner Modelle; keine KI-Verarbeitung im
+   späteren lokalen Schnittstellenbetrieb.
+   Vertragsgrundlagen: https://www.anthropic.com/legal/commercial-terms
+   und https://www.anthropic.com/legal/data-processing-addendum
+
+C. STRATO GmbH. Aufgabe: Hosting der Website und Auslieferung von HTML,
+   JavaScript, WebAssembly und Vertragstext sowie technische Zugriffsdaten.
+   Die lokale Auswahl der Exportdatei überträgt diese nicht an STRATO.
+   Für den eigenen Websitebetrieb und dessen Zugriffsdaten bestehen gesonderte
+   Verantwortlichkeiten gemäß Datenschutzerklärung. Soweit Infrastruktur im
+   Auftrag genutzt wird, gelten die entsprechenden Verpflichtungen dieser AVV.
+   Vertragsgrundlage: die für den Hostingvertrag einbezogene STRATO-AVV.
+   Öffentliche Informationen: https://www.strato.de/agb/avv/
+
+Diese Anlage ersetzt nicht die Dokumentation der für den konkreten Zugang
+relevanten weiteren Anbieter und Schutzmaßnahmen. Sie ist mit der tatsächlich
+freigegebenen Dienstleisterübersicht zusammen zu archivieren. Neue Dienste
+werden nicht allein durch eine technische Verknüpfungsmöglichkeit genehmigt.
+
+Ende der Vereinbarung, Fassung 0.4.

@@ -1,20 +1,19 @@
 // Ferryman Anonym – Seite.
 // Alles Rechnen passiert im WebAssembly-Teil (anonym.wasm, Go). Dieses Skript
-// verbindet nur die Oberfläche damit. Echtdaten werden nirgendwohin geschickt:
-// Der einzige Netzaufruf ist „Freigeben und senden“, und der schickt nur das
-// pseudonymisierte Ergebnis, das vorher in Schritt 4 zu sehen war.
+// verbindet die Oberfläche mit dem lokalen Werkzeug. Online-Einreichungen
+// sind in dieser veröffentlichten Prüffassung geschlossen.
 "use strict";
 
-// Ziel der Einreichung: Webhook „Ferryman Einreichung“ in Boost.space AgentOS.
-// Die Adresse allein reicht nicht – angenommen wird nur, was einen gültigen
-// Freigabeschlüssel aus dem persönlichen Link mitbringt.
-const WEBHOOK = "https://managershop.boost.space/api/hook/e9q560r3r9ip40fgywicz538jhmxqbe66rk8xa3bq4gm0yhyr7g5ig526adic6jq";
+// Keine Online-Einreichung, bis Dienstleisterklärung und Empfängerprüfung abgeschlossen sind.
+const AVV_VERSION = "0.4";
+const AVV_SHA256 = "40718fa916801cc3f3f1c9da9fad183fa3bf08e30102b0b283a314faf09e152d";
+const EINREICHUNG_AKTIV = false;
 const SPEICHER_GEHEIM = "ferryman-anonym-geheim";
 const SPEICHER_PERSON = "ferryman-anonym-person";
 
 const $ = (id) => document.getElementById(id);
 const z = {
-  schluessel: "", test: false, bereit: false,
+  schluessel: "", bereit: false, avvText: "",
   avvSumme: "", platzhalter: true,
   spalten: [], arten: [], auswahl: [], ergebnis: null, dateiName: "", gesendet: false,
 };
@@ -57,12 +56,12 @@ async function sha256(text) {
 function leseLink() {
   const p = new URLSearchParams(location.hash.slice(1));
   z.schluessel = (p.get("k") || "").toUpperCase().replace(/[^A-Z2-9]/g, "");
-  z.test = p.has("test");
+  // Ein URL-Testparameter kann weder Vertrag noch Einreichung freischalten.
   const hinweis = leeren("link-hinweis");
   if (!/^[A-Z2-9]{24}$/.test(z.schluessel)) {
     z.schluessel = "";
     hinweis.append(box("warn", el("b", { text: "Ohne persönlichen Link: " }),
-      "Du kannst alles ausprobieren und das Ergebnis als ZIP herunterladen. Zum Senden brauchst du den Link, den du von uns bekommen hast."));
+      "Du kannst das Werkzeug lokal ausprobieren und das Ergebnis als ZIP herunterladen. Die Online-Einreichung ist derzeit geschlossen."));
   }
 }
 
@@ -72,23 +71,25 @@ async function ladeVertrag() {
     if (!r.ok) throw new Error(r.status);
     const text = await r.text();
     $("avv-text").textContent = text;
+    z.avvText = text;
     z.avvSumme = await sha256(text);
-    z.platzhalter = text.includes("PLATZHALTER");
+    z.platzhalter = z.avvSumme !== AVV_SHA256;
   } catch (_) {
     $("avv-text").textContent = "Der Vertragstext konnte nicht geladen werden. Bitte die Seite neu laden.";
     z.platzhalter = true;
   }
   if (z.platzhalter) {
-    leeren("avv-platzhalter").append(box("warn", "Der endgültige Vertragstext ist hier noch nicht hinterlegt. Senden ist erst möglich, wenn er da ist" +
-      (z.test ? " – außer in diesem Testlauf." : ".")));
+    leeren("avv-platzhalter").append(box("warn", "Die Vertragsfassung konnte nicht eindeutig geladen werden. Bitte neu laden; die Freigabe bleibt gesperrt."));
   }
-  const person = JSON.parse(laden(SPEICHER_PERSON) || "null");
+  let person = null;
+  try { person = JSON.parse(laden(SPEICHER_PERSON) || "null"); } catch (_) { /* beschädigte lokale Daten ignorieren */ }
   if (person) {
     $("name").value = person.name || "";
     $("firma").value = person.firma || "";
     $("software").value = person.software || "";
+    $("anschrift").value = person.anschrift || "";
     if (person.summe === z.avvSumme && person.zeit) {
-      $("avv-frueher").textContent = "Du hast dieser Fassung am " + new Date(person.zeit).toLocaleString("de-DE") + " zugestimmt.";
+      $("avv-frueher").textContent = "Lokale Angaben zuletzt am " + new Date(person.zeit).toLocaleString("de-DE") + " gespeichert. Dies ist keine Empfangsbestätigung.";
     }
   }
   pruefeSchritte();
@@ -102,7 +103,7 @@ function stelle(id, an, fertig) {
   nr.classList.toggle("fertig", !!fertig);
 }
 
-function zustimmungOk() { return $("avv-ok").checked && lies("name") !== "" && lies("firma") !== ""; }
+function zustimmungOk() { return !z.platzhalter && $("avv-ok").checked && lies("name") !== "" && lies("firma") !== "" && lies("anschrift") !== ""; }
 
 function pruefeSchritte() {
   const ok = zustimmungOk();
@@ -111,20 +112,18 @@ function pruefeSchritte() {
   stelle("s4", ok && !!z.ergebnis, false);
   stelle("s5", ok && !!z.ergebnis, z.gesendet);
   const gesehen = $("gesehen").checked;
-  const darfSenden = !!z.schluessel && (!z.platzhalter || z.test) && !z.gesendet;
-  $("zip").disabled = !(ok && z.ergebnis && gesehen);
+  const darfSenden = EINREICHUNG_AKTIV && !!z.schluessel && !z.platzhalter && !z.gesendet;
+  $("zip").disabled = !(ok && z.ergebnis);
+  $("protokoll").disabled = !ok;
   $("senden").disabled = !(ok && z.ergebnis && gesehen && darfSenden);
-  const h = $("senden-hinweis");
-  if (!z.schluessel) h.textContent = "Senden geht nur mit deinem persönlichen Link.";
-  else if (z.platzhalter && !z.test) h.textContent = "Senden ist möglich, sobald der Vertragstext hinterlegt ist.";
-  else if (z.platzhalter && z.test) h.textContent = "Testlauf: wird ohne gültigen Vertragstext gesendet und so vermerkt.";
-  else h.textContent = "";
+  $("senden-hinweis").textContent = "Online-Einreichung noch geschlossen. Die lokale Prüfung und der ZIP-Download sind möglich; es werden keine Exportdaten an uns gesendet.";
 }
 
 function freigabe() {
   return JSON.stringify({
-    name: lies("name"), firma: lies("firma"), zeit: zeitstempel(),
-    avv: z.avvSumme, platzhalter: z.platzhalter,
+    name: lies("name"), firma: lies("firma"), anschrift: lies("anschrift"), zeit: zeitstempel(),
+    avv: z.avvSumme, avv_version: AVV_VERSION, platzhalter: z.platzhalter,
+    avv_erklaerung: $("avv-ok").checked, dateifreigabe: $("gesehen").checked, eingereicht: false,
   });
 }
 
@@ -135,13 +134,13 @@ function zeitstempel() {
 }
 
 function merkePerson() {
-  speichern(SPEICHER_PERSON, JSON.stringify({ name: lies("name"), firma: lies("firma"), software: lies("software"),
+  speichern(SPEICHER_PERSON, JSON.stringify({ name: lies("name"), firma: lies("firma"), anschrift: lies("anschrift"), software: lies("software"),
     summe: z.avvSumme, zeit: new Date().toISOString() }));
 }
 
 // ---------- Datei ----------
 async function nimmDatei(datei) {
-  if (!z.bereit || !datei) return;
+  if (!z.bereit || !datei || !zustimmungOk()) return;
   leeren("datei-fehler");
   z.ergebnis = null; z.gesendet = false; $("gesehen").checked = false; leeren("ergebnis");
   const daten = new Uint8Array(await datei.arrayBuffer());
@@ -229,48 +228,49 @@ function vorschau() {
 }
 
 // ---------- Freigabe ----------
-function zipHerunterladen() {
-  const d = window.ferrymanZip(freigabe());
-  if (typeof d === "string") { leeren("ergebnis").append(box("fehler", JSON.parse(d).fehler)); return; }
-  const url = URL.createObjectURL(new Blob([d], { type: "application/zip" }));
-  const a = el("a", { href: url, download: z.dateiName.replace(/\.[^.]+$/, "") + "_Ferryman.zip" });
+function lokaleErklaerung() {
+  return {
+    status: "Lokale Vorbereitung – nicht an Smarte Buchhaltung übermittelt, kein Empfangsnachweis",
+    erklaerung: JSON.parse(freigabe()), avv_volltext: z.avvText,
+    hinweis: "Die AVV-Erklärung und Dateifreigabe sind lokal dokumentiert. Ein elektronischer Vertragsschluss wird erst mit Eingang bei Smarte Buchhaltung dokumentiert."
+  };
+}
+function lokalSpeichern(daten, name, typ) {
+  const url = URL.createObjectURL(new Blob([daten], {type:typ}));
+  const a = el("a", {href:url, download:name});
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-  merkePerson();
 }
-
-async function senden() {
-  const knopf = $("senden");
-  knopf.disabled = true;
-  const r = JSON.parse(window.ferrymanEinreichung(freigabe(), z.schluessel));
-  const ziel = leeren("ergebnis");
-  if (!r.ok) { ziel.append(box("fehler", r.fehler)); pruefeSchritte(); return; }
-  knopf.textContent = "Wird gesendet …";
+function protokollHerunterladen() {
+  if (!zustimmungOk()) return;
+  lokalSpeichern(JSON.stringify(lokaleErklaerung(), null, 2), "Ferryman_Lokale_Erklaerung_AVV_0.4.json", "application/json;charset=utf-8");
+}
+function zipHerunterladen() {
+  if (!zustimmungOk() || !z.ergebnis) return;
   try {
-    // „no-cors“ + text/plain: ein einfacher POST, den der Browser ohne Vorabfrage
-    // schickt. Die Antwort können wir dadurch nicht lesen – die Bestätigung
-    // kommt von uns per E-Mail.
-    await fetch(WEBHOOK, { method: "POST", mode: "no-cors", cache: "no-store", credentials: "omit",
-      headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: r.inhalt });
-    z.gesendet = true;
+    const d = window.ferrymanZip(freigabe());
+    if (typeof d === "string") { leeren("ergebnis").append(box("fehler", JSON.parse(d).fehler)); return; }
+    const lokal = window.ferrymanLokalesZip(d, z.avvText, JSON.stringify(lokaleErklaerung(), null, 2));
+    lokalSpeichern(lokal, z.dateiName.replace(/\.[^.]+$/, "") + "_Ferryman_lokal.zip", "application/zip");
     merkePerson();
-    ziel.append(box("ok", el("b", { text: "Gesendet. " }),
-      "Danke! Deine pseudonymisierten Daten sind unterwegs zu Smarte Buchhaltung (" + new Date().toLocaleString("de-DE") + "). Wir melden uns, sobald wir sie angesehen haben. " +
-      "Möchtest du eine Kopie behalten, lade das ZIP herunter."));
   } catch (_) {
-    ziel.append(box("fehler", "Das Senden hat nicht geklappt – bitte Internetverbindung prüfen und noch einmal versuchen, oder das ZIP herunterladen und uns schicken."));
+    leeren("ergebnis").append(box("fehler", "Das lokale ZIP konnte nicht erstellt werden. Bitte die Seite neu laden und erneut versuchen."));
   }
-  knopf.textContent = "Freigeben und senden";
+}
+async function senden() {
+  // Absichtlich keine Netzwerkfunktion in der veröffentlichten Prüffassung.
+  leeren("ergebnis").append(box("info", "Die Online-Einreichung ist noch geschlossen. Bitte nutze zunächst die lokale Vorbereitung."));
   pruefeSchritte();
 }
 
 // ---------- Start ----------
 function verbinde() {
-  for (const id of ["name", "firma"]) $(id).addEventListener("input", pruefeSchritte);
+  for (const id of ["name", "firma", "anschrift"]) $(id).addEventListener("input", pruefeSchritte);
   $("avv-ok").addEventListener("change", pruefeSchritte);
   $("gesehen").addEventListener("change", pruefeSchritte);
   $("software").addEventListener("change", () => { if (z.spalten.length) vorschau(); });
   $("zip").addEventListener("click", zipHerunterladen);
+  $("protokoll").addEventListener("click", protokollHerunterladen);
   $("senden").addEventListener("click", senden);
   const ablage = $("ablage"), wahl = $("datei");
   ablage.addEventListener("click", () => wahl.click());

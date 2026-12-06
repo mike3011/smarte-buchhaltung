@@ -128,21 +128,22 @@ pre.bericht { font: 12.5px/1.45 var(--f-mono); background: #fbfaf7; border: 1px 
   <img class="logo" src="logo.png" alt="Ferryman">
   <div>
     <div class="marke">Ferryman <span class="marke-zusatz">Anonym</span></div>
-    <div class="unterzeile">Deine Rechnungsdaten bleiben bei dir. Wir bekommen nur erfundene Namen.</div>
+    <div class="unterzeile">Exportdaten lokal vorbereiten, prüfen und kontrolliert freigeben.</div>
   </div>
   <div class="kopf-rechts">ein Werkzeug von<br><b>Smarte Buchhaltung</b></div>
 </div></header>
 
 <main>
+  <div class="box info" role="status"><b>Aktueller Stand:</b> Du kannst die AVV lesen und herunterladen, eine Datei lokal im Browser bearbeiten und das Ergebnis als ZIP speichern. Die Online-Einreichung ist bis zur abschließenden Klärung mit unserem Dienstleister noch geschlossen. Bitte sende uns derzeit keine echten Rechnungsexporte auf anderem Weg.</div>
   <noscript><div class="box fehler">Diese Seite braucht JavaScript. Die Daten werden damit in deinem Browser bearbeitet und nicht an einen Server geschickt.</div></noscript>
 
   <section class="schritt" id="s1">
     <div class="schritt-kopf"><span class="nr aktiv">1</span><h2>Kurz erklärt</h2></div>
-    <p>Damit wir eine Schnittstelle für deine Software bauen können, brauchen wir einen echten Export – aber keine echten Namen. Diese Seite ersetzt sie, bevor irgendetwas deinen Rechner verlässt.</p>
+    <p>Du möchtest dein Rechnungsprogramm weiter nutzen und die Daten in Lexware Office übernehmen? Verwende möglichst einen Export mit vollständig erfundenen Testdaten, der das Format deiner Software und typische Fälle abbildet. Falls ein echter Export erforderlich ist, kannst du ihn hier zunächst im Browser pseudonymisieren und das Ergebnis vor einer späteren Einreichung kontrollieren.</p><p>Die Vorbereitung ist keine kostenpflichtige Bestellung. Nach einer freigegebenen Einreichung prüfen wir die Machbarkeit und erstellen gegebenenfalls ein gesondertes Angebot.</p>
     <div class="drei">
-      <div><b>Bleibt bei dir</b>Die Datei wird nur hier in deinem Browser gelesen. Bis du auf „Freigeben und senden“ klickst, geht nichts übers Internet.</div>
-      <div><b>Wird ersetzt</b>Namen von Gästen und Firmen, Kundennummern, Anschrift, E-Mail, Telefon, IBAN – durch erfundene Werte (z.&nbsp;B. „Testweg 12, 34123 Kassel“).</div>
-      <div><b>Bleibt, wie es ist</b>Rechnungsnummer, Datum, Beträge, Steuer, Zahlungsweise und der Aufbau der Datei. Genau das brauchen wir für die Schnittstelle.</div>
+      <div><b>Bleibt bei dir</b>Die ausgewählte Datei wird zunächst nur in deinem Browser gelesen. Die Seite und den Vertrag lädt dein Browser von unserem Webserver. Derzeit werden keine Exportdaten an uns gesendet.</div>
+      <div><b>Wird ersetzt</b>Das Werkzeug schlägt Ersatzwerte für personenbezogene Angaben vor. Kontrolliere die Spalten und das Ergebnis. Freitexte, Dateinamen und nicht erkannte Angaben können weiterhin Rückschlüsse ermöglichen.</div>
+      <div><b>Bleibt, wie es ist</b>Rechnungsnummer, Datum, Beträge, Steuer, Zahlungsweise und Dateiaufbau bleiben grundsätzlich erhalten. Deshalb sind pseudonymisierte Daten nicht automatisch anonym.</div>
     </div>
     <div class="box info"><b>Tipp:</b> Je kniffliger der Zeitraum, desto besser – Stornos, Teilzahlungen, Firmen und Privatgäste, Gutscheine, verschiedene Zahlungsarten. So testen wir die Ausnahmen und nicht nur die Regel.</div>
     <div id="link-hinweis"></div>
@@ -150,14 +151,14 @@ pre.bericht { font: 12.5px/1.45 var(--f-mono); background: #fbfaf7; border: 1px 
 
   <section class="schritt" id="s2">
     <div class="schritt-kopf"><span class="nr aktiv">2</span><h2>Auftragsverarbeitung</h2></div>
-    <p>Auch erfundene Namen gelten rechtlich noch als personenbezogene Daten, solange jemand sie zurückführen könnte – hier nur du. Deshalb gilt für alles, was du uns über diese Seite schickst, die folgende Vereinbarung zur Auftragsverarbeitung. Mit deinem Haken stimmst du ihr zu; sie gilt ab der ersten Übertragung.</p>
+    <p>Die AVV regelt die Verarbeitung freigegebener Exportdaten für die Machbarkeitsprüfung und eine anschließend beauftragte Adapterentwicklung. Sie benennt die eingesetzten Dienste. Für Entwicklung und Test können wir erforderliche pseudonymisierte Beispieldaten mit Claude verarbeiten; der fertige Ferryman-Kern und Adapter arbeiten beim Kunden ohne KI.</p><p>Deine Angaben und Bestätigungen bleiben in diesem vorbereitenden Schritt lokal. Der elektronische Vertragsschluss wird erst mit dem Eingang der Erklärung bei uns dokumentiert. Die derzeit geschlossene Online-Einreichung nimmt keine Erklärung entgegen.</p><p><a href="avv/2026-12-06-0.4.txt" download="Ferryman_AVV_0.4.txt">Vollständige AVV mit Anlagen herunterladen</a> · Fassung 0.4 vom 6. Dezember 2026 · <a href="../datenschutz.html#ferryman">Datenschutzhinweise</a></p>
     <div id="avv-platzhalter"></div>
     <div class="vertrag" id="avv-text" tabindex="0">Wird geladen …</div>
     <div class="felder">
-      <label>Dein Name<input type="text" id="name" autocomplete="name" maxlength="80"></label>
-      <label>Firma<input type="text" id="firma" autocomplete="organization" maxlength="100"></label>
+      <label>Dein vollständiger Name<input type="text" id="name" autocomplete="name" maxlength="100" required></label>
+      <label>Unternehmen mit Rechtsform; bei Einzelunternehmen dein Name und gegebenenfalls Geschäftsbezeichnung<input type="text" id="firma" autocomplete="organization" maxlength="200" required></label>
     </div>
-    <label class="haken"><input type="checkbox" id="avv-ok"><span>Ich habe die Vereinbarung zur Auftragsverarbeitung gelesen und stimme ihr für die genannte Firma zu.</span></label>
+    <label>Geschäftsanschrift<input type="text" id="anschrift" autocomplete="street-address" maxlength="250" required></label><label class="haken"><input type="checkbox" id="avv-ok" required><span>Ich schließe die verlinkte Vereinbarung zur Auftragsverarbeitung in der angegebenen Fassung mit der Nadine Rau u. Mike Trepte GbR für das oben bezeichnete Unternehmen ab. Ich handle als Einzelunternehmer für mich selbst oder bin berechtigt, das Unternehmen zu vertreten.</span></label><p class="klein leise">Diese Erklärung enthält keine Werbeeinwilligung und keine kostenpflichtige Bestellung. Im derzeitigen lokalen Prüfbetrieb wird sie nicht an uns übermittelt.</p>
     <div id="avv-frueher" class="leise klein"></div>
   </section>
 
@@ -172,7 +173,7 @@ pre.bericht { font: 12.5px/1.45 var(--f-mono); background: #fbfaf7; border: 1px 
       <input type="file" id="datei" accept=".csv,.txt,text/csv,text/plain" hidden>
     </div>
     <div id="laden" class="laden">Werkzeug wird geladen …</div>
-    <div id="datei-fehler"></div>
+    <div id="datei-fehler"></div><p class="klein">Bitte keine Gesundheitsdaten oder andere besonders geschützte Inhalte verwenden. Prüfe auch den Dateinamen und die Begleitberichte. Die automatische Erkennung garantiert keine vollständige Entfernung identifizierender Angaben.</p>
     <div id="spalten-bereich" hidden>
       <div class="eckdaten" id="eckdaten"></div>
       <p class="klein">Für jede Spalte schlägt die Seite vor, was mit ihr passiert. Stimmt etwas nicht, stell es um. Die Beispiele aus deiner Datei siehst nur du.</p>
@@ -193,10 +194,10 @@ pre.bericht { font: 12.5px/1.45 var(--f-mono); background: #fbfaf7; border: 1px 
 
   <section class="schritt ruhend" id="s5">
     <div class="schritt-kopf"><span class="nr">5</span><h2>Freigeben</h2></div>
-    <label class="haken"><input type="checkbox" id="gesehen"><span>Ich habe die Liste vollständig angesehen. Sie enthält keine echten Namen, Anschriften oder Kontaktdaten mehr. Ich gebe sie zur Übertragung an Smarte Buchhaltung frei.</span></label>
+    <label class="haken"><input type="checkbox" id="gesehen" required><span>Ich habe die vollständige Ergebnisdatei einschließlich Dateiname und Begleitdateien geprüft und die erforderlichen Ersetzungen kontrolliert. Ich gebe dieses Ergebnis zur Übermittlung für die Machbarkeitsprüfung sowie eine anschließend beauftragte Adapterentwicklung und deren Test frei.</span></label><p class="klein">Enthält die Vorschau nicht alle Zeilen, lade zunächst das ZIP herunter und prüfe die vollständige Datei. Das ist auch vor dieser Dateifreigabe möglich. Dein Name und die Unternehmensangabe würden bei einer späteren Einreichung als Echtwerte mitgesendet.</p><p class="klein">Aktive Export- und Arbeitsdateien löschen wir spätestens 30 Tage nach Absage oder Abschluss der Adapterarbeit. Längere Speicherung wird gesondert vereinbart. Sicherungskopien und notwendige Vertragsnachweise werden getrennt gemäß AVV und Datenschutzhinweisen behandelt.</p>
     <div class="knopfreihe">
       <button class="knopf" id="senden" disabled>Freigeben und senden</button>
-      <button class="knopf zweit" id="zip" disabled>Nur als ZIP herunterladen</button>
+      <button class="knopf zweit" id="zip" disabled>Als ZIP lokal prüfen</button><button class="knopf zweit" id="protokoll" disabled>Lokale Erklärung und AVV speichern</button>
     </div>
     <div id="senden-hinweis" class="leise klein" style="margin-top:8px"></div>
     <div id="ergebnis"></div>
@@ -206,6 +207,7 @@ pre.bericht { font: 12.5px/1.45 var(--f-mono); background: #fbfaf7; border: 1px 
 </main>
 
 <script src="wasm_exec.js"></script>
-<script src="ferryman.js"></script>
+<script src="zip_lokal.js?v=20261206-04"></script>
+<script src="ferryman.js?v=20261206-04"></script>
 </body>
 </html>
