@@ -67,6 +67,16 @@ select { padding: 6px 8px; font-size: 14px; }
 input[type=text]:focus, select:focus { outline: 2px solid var(--akzent-hell); border-color: var(--akzent); }
 .felder { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; }
 .felder label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--leise); }
+.feldhinweis { font-size: 13px; color: var(--leise); }
+.anschrift { border: 0; padding: 0; margin: 14px 0 4px; min-width: 0; }
+.anschrift legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--text); }
+.anschrift-raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.anschrift-raster label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--leise); min-width: 0; }
+.anschrift-raster select { padding: 9px 12px; font-size: 16px; }
+.a-strasse { grid-column: span 3; } .a-ort { grid-column: span 2; }
+input.falsch { border-color: var(--fehler); }
+.fehlerhinweis { color: var(--fehler); margin: 6px 0 0; }
+.fehlerhinweis:empty { display: none; }
 .haken { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; cursor: pointer; }
 .haken input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--akzent); flex: none; }
 .knopfreihe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -117,6 +127,8 @@ pre.bericht { font: 12.5px/1.45 var(--f-mono); background: #fbfaf7; border: 1px 
 
 @media (max-width: 760px) {
   .drei, .felder { grid-template-columns: 1fr; }
+  .anschrift-raster { grid-template-columns: 1fr 1fr; }
+  .a-strasse, .a-ort, .a-land { grid-column: span 2; }
   .kacheln { grid-template-columns: repeat(2, 1fr); }
   main { padding: 16px 12px 48px; } .schritt { padding: 18px; }
   .kopf-rechts, .unterzeile { display: none; }
@@ -157,9 +169,35 @@ pre.bericht { font: 12.5px/1.45 var(--f-mono); background: #fbfaf7; border: 1px 
     <div class="vertrag" id="avv-text" tabindex="0">Wird geladen …</div>
     <div class="felder">
       <label>Dein vollständiger Name<input type="text" id="name" autocomplete="name" maxlength="100" required></label>
-      <label>Unternehmen mit Rechtsform; bei Einzelunternehmen dein Name und gegebenenfalls Geschäftsbezeichnung<input type="text" id="firma" autocomplete="organization" maxlength="200" required></label>
+      <label>Unternehmen mit Rechtsform<input type="text" id="firma" autocomplete="organization" maxlength="200" required aria-describedby="firma-hinweis"><span class="feldhinweis" id="firma-hinweis">Bei Einzelunternehmen: dein Name und gegebenenfalls die Geschäftsbezeichnung</span></label>
     </div>
-    <label>Geschäftsanschrift<input type="text" id="anschrift" autocomplete="street-address" maxlength="250" required></label><label class="haken"><input type="checkbox" id="avv-ok" required><span>Ich schließe die verlinkte Vereinbarung zur Auftragsverarbeitung in der angegebenen Fassung mit der Nadine Rau u. Mike Trepte GbR für das oben bezeichnete Unternehmen ab. Ich handle als Einzelunternehmer für mich selbst oder bin berechtigt, das Unternehmen zu vertreten.</span></label><p class="klein leise">Diese Erklärung enthält keine Werbeeinwilligung und keine kostenpflichtige Bestellung. Im derzeitigen lokalen Prüfbetrieb wird sie nicht an uns übermittelt.</p>
+    <fieldset class="anschrift">
+      <legend>Geschäftsanschrift</legend>
+      <div class="anschrift-raster">
+        <label class="a-strasse">Straße<input type="text" id="strasse" autocomplete="address-line1" maxlength="100" required></label>
+        <label class="a-nummer">Hausnummer<input type="text" id="hausnummer" maxlength="15" required></label>
+        <label class="a-plz">PLZ<input type="text" id="plz" autocomplete="postal-code" maxlength="10" required aria-describedby="plz-hinweis"></label>
+        <label class="a-ort">Ort<input type="text" id="ort" autocomplete="address-level2" maxlength="100" required></label>
+        <label class="a-land">Land<select id="land" autocomplete="country">
+          <option value="DE" selected>Deutschland</option>
+          <option value="AT">Österreich</option>
+          <option value="CH">Schweiz</option>
+          <option value="LI">Liechtenstein</option>
+          <option value="LU">Luxemburg</option>
+          <option value="BE">Belgien</option>
+          <option value="NL">Niederlande</option>
+          <option value="DK">Dänemark</option>
+          <option value="PL">Polen</option>
+          <option value="CZ">Tschechien</option>
+          <option value="FR">Frankreich</option>
+          <option value="IT">Italien</option>
+          <option value="ES">Spanien</option>
+        </select></label>
+      </div>
+      <p class="feldhinweis fehlerhinweis" id="plz-hinweis" aria-live="polite"></p>
+    </fieldset>
+    <label class="haken"><input type="checkbox" id="avv-ok" required><span>Ich schließe die verlinkte Vereinbarung zur Auftragsverarbeitung in der angegebenen Fassung mit der Nadine Rau u. Mike Trepte GbR für das oben bezeichnete Unternehmen ab. Ich handle als Einzelunternehmer für mich selbst oder bin berechtigt, das Unternehmen zu vertreten.</span></label>
+    <p class="klein leise">Diese Erklärung enthält keine Werbeeinwilligung und keine kostenpflichtige Bestellung. Im derzeitigen lokalen Prüfbetrieb wird sie nicht an uns übermittelt.</p>
     <div id="avv-frueher" class="leise klein"></div>
   </section>
 
@@ -208,7 +246,7 @@ pre.bericht { font: 12.5px/1.45 var(--f-mono); background: #fbfaf7; border: 1px 
 </main>
 
 <script src="wasm_exec.js"></script>
-<script src="zip_lokal.js?v=20261206-04"></script>
-<script src="ferryman.js?v=20261206-04"></script>
+<script src="zip_lokal.js?v=20261207-01"></script>
+<script src="ferryman.js?v=20261207-01"></script>
 </body>
 </html>
