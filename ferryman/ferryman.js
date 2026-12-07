@@ -87,7 +87,11 @@ async function ladeVertrag() {
     $("name").value = person.name || "";
     $("firma").value = person.firma || "";
     $("software").value = person.software || "";
-    $("anschrift").value = person.anschrift || "";
+    // Frühere Fassungen speicherten die Anschrift als eine Zeile. Die teilen wir
+    // nicht automatisch auf; dann bleiben die Felder leer und werden neu ausgefüllt.
+    const a = person.adresse && typeof person.adresse === "object" ? person.adresse : {};
+    for (const id of ["strasse", "hausnummer", "plz", "ort"]) $(id).value = typeof a[id] === "string" ? a[id] : "";
+    if (typeof a.land === "string" && $("land").querySelector('option[value="' + a.land.replace(/[^A-Z]/g, "") + '"]')) $("land").value = a.land;
     if (person.summe === z.avvSumme && person.zeit) {
       $("avv-frueher").textContent = "Lokale Angaben zuletzt am " + new Date(person.zeit).toLocaleString("de-DE") + " gespeichert. Dies ist keine Empfangsbestätigung.";
     }
@@ -103,9 +107,50 @@ function stelle(id, an, fertig) {
   nr.classList.toggle("fertig", !!fertig);
 }
 
-function zustimmungOk() { return !z.platzhalter && $("avv-ok").checked && lies("name") !== "" && lies("firma") !== "" && lies("anschrift") !== ""; }
+// ---------- Geschäftsanschrift ----------
+// Getrennte Felder, damit die Anschrift später ohne Nacharbeit als Kontakt in
+// Lexware Office angelegt werden kann (Straße und Hausnummer werden dort zu einer Zeile).
+const PLZ_MUSTER = {
+  DE: [/^\d{5}$/, "fünf Ziffern"], AT: [/^\d{4}$/, "vier Ziffern"], CH: [/^\d{4}$/, "vier Ziffern"],
+  LI: [/^\d{4}$/, "vier Ziffern"], LU: [/^\d{4}$/, "vier Ziffern"], BE: [/^\d{4}$/, "vier Ziffern"],
+  DK: [/^\d{4}$/, "vier Ziffern"], NL: [/^\d{4} ?[A-Z]{2}$/, "vier Ziffern und zwei Buchstaben, z. B. 1234 AB"],
+  PL: [/^\d{2}-\d{3}$/, "das Format 12-345"], CZ: [/^\d{3} ?\d{2}$/, "das Format 123 45"],
+  FR: [/^\d{5}$/, "fünf Ziffern"], IT: [/^\d{5}$/, "fünf Ziffern"], ES: [/^\d{5}$/, "fünf Ziffern"],
+};
+
+function adresse() {
+  return { strasse: lies("strasse"), hausnummer: lies("hausnummer"), plz: lies("plz").toUpperCase(), ort: lies("ort"), land: $("land").value };
+}
+
+function plzFehler(a) {
+  const muster = PLZ_MUSTER[a.land];
+  if (!a.plz || !muster || muster[0].test(a.plz)) return "";
+  return "Bitte prüfe die Postleitzahl: Für " + $("land").selectedOptions[0].textContent + " erwarten wir " + muster[1] + ".";
+}
+
+function adresseOk() {
+  const a = adresse();
+  return a.strasse !== "" && a.hausnummer !== "" && a.plz !== "" && a.ort !== "" && a.land !== "" && plzFehler(a) === "";
+}
+
+// Füllt der Browser „Musterstraße 12“ in das Straßenfeld, trennen wir die Hausnummer ab.
+// Nur wenn das Hausnummernfeld noch leer ist – das Ergebnis ist sichtbar und änderbar.
+function hausnummerAbtrennen() {
+  if (lies("hausnummer") !== "") return;
+  const m = lies("strasse").match(/^(.*?\D)\s+(\d+\s?[a-zA-Z]?(?:\s?[-–\/]\s?\d+\s?[a-zA-Z]?)?)$/);
+  if (m) { $("strasse").value = m[1].trim(); $("hausnummer").value = m[2].trim(); }
+}
+
+function zeigePlzHinweis() {
+  const text = plzFehler(adresse());
+  $("plz").classList.toggle("falsch", text !== "");
+  $("plz-hinweis").textContent = text;
+}
+
+function zustimmungOk() { return !z.platzhalter && $("avv-ok").checked && lies("name") !== "" && lies("firma") !== "" && adresseOk(); }
 
 function pruefeSchritte() {
+  zeigePlzHinweis();
   const ok = zustimmungOk();
   stelle("s2", true, ok);
   stelle("s3", ok, ok && !!z.ergebnis);
@@ -121,7 +166,7 @@ function pruefeSchritte() {
 
 function freigabe() {
   return JSON.stringify({
-    name: lies("name"), firma: lies("firma"), anschrift: lies("anschrift"), zeit: zeitstempel(),
+    name: lies("name"), firma: lies("firma"), adresse: adresse(), zeit: zeitstempel(),
     avv: z.avvSumme, avv_version: AVV_VERSION, platzhalter: z.platzhalter,
     avv_erklaerung: $("avv-ok").checked, dateifreigabe: $("gesehen").checked, eingereicht: false,
   });
@@ -134,7 +179,7 @@ function zeitstempel() {
 }
 
 function merkePerson() {
-  speichern(SPEICHER_PERSON, JSON.stringify({ name: lies("name"), firma: lies("firma"), anschrift: lies("anschrift"), software: lies("software"),
+  speichern(SPEICHER_PERSON, JSON.stringify({ name: lies("name"), firma: lies("firma"), adresse: adresse(), software: lies("software"),
     summe: z.avvSumme, zeit: new Date().toISOString() }));
 }
 
@@ -265,7 +310,9 @@ async function senden() {
 
 // ---------- Start ----------
 function verbinde() {
-  for (const id of ["name", "firma", "anschrift"]) $(id).addEventListener("input", pruefeSchritte);
+  for (const id of ["name", "firma", "strasse", "hausnummer", "plz", "ort"]) $(id).addEventListener("input", pruefeSchritte);
+  $("strasse").addEventListener("change", () => { hausnummerAbtrennen(); pruefeSchritte(); });
+  $("land").addEventListener("change", pruefeSchritte);
   $("avv-ok").addEventListener("change", pruefeSchritte);
   $("gesehen").addEventListener("change", pruefeSchritte);
   $("software").addEventListener("change", () => { if (z.spalten.length) vorschau(); });
