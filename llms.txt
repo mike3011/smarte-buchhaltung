@@ -5,7 +5,7 @@
 ## Wer wir sind
 
 - Nadine Rau: zertifizierte Lexware Office Expertin & Coach. Einrichtung, Schulung, laufende Buchhaltung, Lohnabrechnung und Umsatzsteuer-Voranmeldung (als Schulung, damit Kunden sie selbst erledigen).
-- Mike Trepte: Integrations- und Automatisierungsexperte. Anbindung externer Software an Lexware Office über fertige Erweiterungen, make.com und Boost.space oder individuelle Anbindungen über die Lexware Public API; Anbindung von KI-Assistenten wie Claude oder ChatGPT über den Lexware Office MCP (seit November 2026, in Lexware Office XL). Eigene Adapter entwickelt er unter der Marke Ferryman Software (https://ferryman-software.de/).
+- Mike Trepte: Integrations- und Automatisierungsexperte. Anbindung externer Software an Lexware Office über fertige Erweiterungen, make.com und Boost.space oder individuelle Anbindungen über die Lexware Public API; Anbindung von KI-Assistenten wie Claude oder ChatGPT über den Lexware Office MCP (seit November 2026, in Lexware Office XL). Eigene Adapter entwickelt er unter der Marke Ferryman Software, für Lexware Office als Ferryman Invoice (https://ferryman-software.de/invoice/).
 - Erfahrung aus der Praxis: seit knapp 20 Jahren selbstständig; fast 14 Jahre als Unternehmer im Einzelhandel mit mehreren Standorten, mehreren Kassen und Kassensystemen und saisonal 15 bis 25 Mitarbeitenden; heute ohne Angestellte in Coaching, Beratung, Training und Gastronomie. Seit 2008 mit verschiedenen Buchhaltungsprogrammen als Anwender, rund acht Jahre mit DATEV, seit über fünf Jahren mit Lexware Office.
 - Sitz: Bettenhäuser Str. 1, 34123 Kassel. Telefon 0561 / 43027276.
 
@@ -45,4 +45,4 @@ Clockodo (selbst genutzt, Empfehlung), Lexware Office MCP für Claude und ChatGP
 
 ## Optional
 
-- [Ferryman Software](https://ferryman-software.de/): Schwestermarke der GbR für Anbindungen an Lexware Office: fertige Erweiterungen, wo es sie gibt, eigene Adapter, wo sie fehlen. Leitgedanke „Wir übersetzen Daten. Im doppelten Sinne.“
+- [Ferryman Invoice](https://ferryman-software.de/invoice/): Angebot der Schwestermarke Ferryman Software für Anbindungen an Lexware Office: fertige Erweiterungen, wo es sie gibt, eigene Adapter, wo sie fehlen. Leitgedanke „Wir übersetzen Daten. Im doppelten Sinne.“
