@@ -746,27 +746,25 @@
         </div>
       </div>
 
-      <form class="form" id="contact-form" novalidate data-webhook="https://hook.integrator.boost.space/ew2aru6q9lf97jhzsqfugfbbytlzlts1">
-        <input type="hidden" name="formular" value="Smarte Buchhaltung Kontakt">
-        <input type="hidden" name="source" value="smarte-buchhaltung">
-        <input type="hidden" name="zeitstempel" value="">
+      <form class="form" id="contact-form">
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
         <span class="label">Dein kostenfreies Erstgespräch anfragen</span>
         <div class="form-row">
-          <div class="field"><label for="f-vorname">Vorname</label><input id="f-vorname" name="vorname" autocomplete="given-name" required></div>
-          <div class="field"><label for="f-nachname">Nachname</label><input id="f-nachname" name="nachname" autocomplete="family-name" required></div>
+          <div class="field"><label for="f-vorname">Vorname</label><input id="f-vorname" name="vorname" maxlength="80" autocomplete="given-name" required></div>
+          <div class="field"><label for="f-nachname">Nachname</label><input id="f-nachname" name="nachname" maxlength="100" autocomplete="family-name" required></div>
         </div>
         <div class="form-row">
-          <div class="field"><label for="f-email">E-Mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="f-telefon">Telefon <small>(für den Rückruf)</small></label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-email">E-Mail</label><input id="f-email" name="email" maxlength="254" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-telefon">Telefon <small>(für den Rückruf)</small></label><input id="f-telefon" name="telefon" maxlength="40" type="tel" autocomplete="tel"></div>
         </div>
-        <div class="field"><label for="f-firma">Firma <small>(optional)</small></label><input id="f-firma" name="firma" autocomplete="organization"></div>
+        <div class="field"><label for="f-firma">Firma <small>(optional)</small></label><input id="f-firma" name="firma" maxlength="200" autocomplete="organization"></div>
         <div class="form-row">
           <div class="field"><label for="f-thema">Worum geht es?</label>
             <select id="f-thema" name="anliegen">
-              <option>Einrichten und lernen</option>
-              <option>Schnittstelle zu meiner Software</option>
-              <option>Beides</option>
-              <option>Weiß ich noch nicht</option>
+              <option value="einrichten">Einrichten und lernen</option>
+              <option value="schnittstelle">Schnittstelle zu meiner Software</option>
+              <option value="beides">Beides</option>
+              <option value="offen">Weiß ich noch nicht</option>
             </select>
           </div>
           <div class="field"><label for="f-belege">Belege pro Monat <small>(ca.)</small></label>
@@ -779,10 +777,13 @@
             </select>
           </div>
         </div>
-        <div class="field"><label for="f-nachricht">Nachricht</label><textarea id="f-nachricht" name="nachricht" placeholder="Beschreib kurz deine aktuelle Situation oder stell deine Frage."></textarea></div>
+        <div class="field"><label for="f-nachricht">Nachricht</label><textarea id="f-nachricht" name="nachricht" maxlength="5000" placeholder="Beschreib kurz deine aktuelle Situation oder stell deine Frage."></textarea></div>
         <label class="check" for="f-datenschutz"><input id="f-datenschutz" name="datenschutz" type="checkbox" value="Ja, zugestimmt" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden.</span></label>
-        <button class="btn" type="submit">Kostenfreies Erstgespräch anfragen</button>
+        <div class="field"><label for="f-aufgabe">Kleine Rechenaufgabe gegen Spam: <span id="f-frage" aria-live="polite">lädt …</span></label><input id="f-aufgabe" name="aufgabe" required inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" style="max-width:9rem"></div>
+        <p class="form-foot">Du bekommst gleich eine KI-generierte Eingangsbestätigung von unserer Assistentin Emma. Dafür verarbeitet eine KI von Anthropic oder OpenAI deine Nachricht, möglicherweise auch in den USA. <a href="datenschutz.html#emma">Mehr dazu und wie es ohne KI geht</a></p>
+        <button class="btn" type="submit" disabled>Kostenfreies Erstgespräch anfragen</button>
         <p class="form-status" id="form-status" role="status" hidden></p>
+        <noscript><p class="form-foot">Zum Senden ist JavaScript nötig. Schreib uns sonst bitte direkt an nadine.rau@smarte-buchhaltung.online.</p></noscript>
         <p class="form-foot">Kein Newsletter, keine Weitergabe zu Werbezwecken. Wir melden uns persönlich, meistens innerhalb eines Werktags.</p>
       </form>
     </div>
@@ -848,47 +849,8 @@
       if (e.target.closest("a")) { nav.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
     });
   }
-
-  var form = document.getElementById("contact-form");
-  var status = document.getElementById("form-status");
-  if (!form || !status) return;
-  var isLive = /(^|\.)smarte-buchhaltung\.online$/.test(location.hostname);
-
-  function show(msg, ok) {
-    status.textContent = msg;
-    status.className = "form-status" + (ok ? " is-ok" : " is-error");
-    status.hidden = false;
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      show("Bitte fülle Vorname, Nachname und E-Mail aus und bestätige den Datenschutzhinweis.", false);
-      return;
-    }
-    if (!isLive) {
-      show("Vorschau: Auf der echten Seite wird die Nachricht jetzt gesendet. Hier wurde nichts verschickt.", true);
-      return;
-    }
-    var submit = form.querySelector("button[type=submit]");
-    var label = submit.textContent;
-    submit.disabled = true;
-    submit.textContent = "Wird gesendet …";
-    form.querySelector("[name=zeitstempel]").value = new Date().toISOString().slice(0, 19);
-    var fd = new FormData(form);
-    // Thema und Belegmenge zusätzlich vorn ins Nachrichtenfeld, falls die Webhook-Strecke nur bekannte Felder weitergibt
-    fd.set("nachricht", "Anliegen: " + fd.get("anliegen") + "\nBelege pro Monat: " + fd.get("belege") + "\n\n" + (fd.get("nachricht") || ""));
-    fetch(form.dataset.webhook, { method: "POST", body: fd, mode: "no-cors" })
-      .then(function () {
-        form.reset();
-        show("Danke. Deine Nachricht ist bei uns angekommen. Wir melden uns persönlich, meistens innerhalb eines Werktags.", true);
-      })
-      .catch(function () {
-        show("Die Nachricht ist nicht angekommen. Schreib uns bitte direkt an nadine.rau@smarte-buchhaltung.online.", false);
-      })
-      .then(function () { submit.disabled = false; submit.textContent = label; });
-  });
 })();
 </script>
+<script src="js/kontakt.js?v=1" defer></script>
 </body>
 </html>
